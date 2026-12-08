@@ -1,5 +1,13 @@
 {
   "itemGroup.aeonspast": "Example Mod Tab",
   "block.aeonspast.example_block": "Example Block",
-  "item.aeonspast.example_item": "Example Item"
+  "item.aeonspast.example_item": "Example Item",
+
+  "aeonspast.configuration.title": "Aeon's Past Configs",
+  "aeonspast.configuration.section.aeonspast.common.toml": "Aeon's Past Configs",
+  "aeonspast.configuration.section.aeonspast.common.toml.title": "Aeon's Past Configs",
+  "aeonspast.configuration.items": "Item List",
+  "aeonspast.configuration.logDirtBlock": "Log Dirt Block",
+  "aeonspast.configuration.magicNumberIntroduction": "Magic Number Text",
+  "aeonspast.configuration.magicNumber": "Magic Number"
 }
