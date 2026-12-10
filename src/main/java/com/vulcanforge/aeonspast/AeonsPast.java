@@ -1,6 +1,13 @@
 package com.vulcanforge.aeonspast;
 
+import com.vulcanforge.aeonspast.common.items.HadesBident;
 import com.vulcanforge.aeonspast.common.items.ZeusLightningBolt;
+import com.vulcanforge.aeonspast.common.items.data.ItemDataLoader;
+import com.vulcanforge.aeonspast.common.registration.AttributeRegistration;
+import com.vulcanforge.aeonspast.common.registration.DataComponentsRegistration;
+import net.minecraft.resources.Identifier;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -57,6 +64,7 @@ public class AeonsPast {
 
     public static final DeferredItem<ZeusLightningBolt> ZEUS_LIGHTNING_BOLT = ITEMS.register("zeus_lightning_bolt",ZeusLightningBolt::new);
 
+    public static final DeferredItem<HadesBident> HADES_BIDENT = ITEMS.register("hades_bident", HadesBident::new);
 
     // Creates a creative tab with the id "aeonspast:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("aeons_past_tab", () -> CreativeModeTab.builder()
@@ -65,7 +73,8 @@ public class AeonsPast {
             .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(EXAMPLE_ITEM.get());
-                output.accept(ZEUS_LIGHTNING_BOLT.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(ZEUS_LIGHTNING_BOLT.get());
+                output.accept(HADES_BIDENT.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -81,6 +90,8 @@ public class AeonsPast {
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
+        DataComponentsRegistration.REGISTRAR.register(modEventBus);
+        AttributeRegistration.ATTRIBUTES.register(modEventBus);
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (AeonsPast) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
@@ -119,4 +130,16 @@ public class AeonsPast {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
     }
+
+    @EventBusSubscriber(modid = MODID)
+    public static class CommonModEvents {
+        @SubscribeEvent
+        public static void onAddReloadListener(AddServerReloadListenersEvent event) {
+
+            event.addListener(Identifier.fromNamespaceAndPath(AeonsPast.MODID,"item_data_loader"), new ItemDataLoader());
+
+        }
+    }
+
+
 }

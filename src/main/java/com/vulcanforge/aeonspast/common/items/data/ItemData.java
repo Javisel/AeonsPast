@@ -1,0 +1,31 @@
+package com.vulcanforge.aeonspast.common.items.data;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
+
+import java.lang.classfile.Attribute;
+import java.util.List;
+
+public record ItemData(Identifier item_type, List<AttributeModifierData> attributeModifiers) {
+
+
+    public static final Codec<ItemData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+
+            Identifier.CODEC.fieldOf("item_type").forGetter(ItemData::item_type),
+            AttributeModifierData.CODEC.listOf().fieldOf("attribute_modifiers").forGetter(ItemData::attributeModifiers)
+
+    ).apply(instance, ItemData::new));
+
+
+    public static final StreamCodec<ByteBuf, ItemData> BASIC_STREAM_CODEC = StreamCodec.composite(
+            Identifier.STREAM_CODEC, ItemData::item_type,
+            AttributeModifierData.STREAM_CODEC.apply(ByteBufCodecs.list()), ItemData::attributeModifiers,
+            ItemData::new
+    );
+
+
+}
