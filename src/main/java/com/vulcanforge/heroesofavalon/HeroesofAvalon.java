@@ -1,0 +1,127 @@
+package com.vulcanforge.heroesofavalon;
+
+import com.vulcanforge.heroesofavalon.common.items.data.ItemDataLoader;
+import com.vulcanforge.heroesofavalon.common.registration.AttributeRegistration;
+import com.vulcanforge.heroesofavalon.common.registration.DataComponentsRegistration;
+import com.vulcanforge.heroesofavalon.common.registration.ItemRegistration;
+import net.minecraft.resources.Identifier;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.registries.*;
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+
+import static com.vulcanforge.heroesofavalon.common.registration.ItemRegistration.HADES_BIDENT;
+import static com.vulcanforge.heroesofavalon.common.registration.ItemRegistration.ZEUS_LIGHTNING_BOLT;
+
+// The value here should match an entry in the META-INF/neoforge.mods.toml file
+@Mod(HeroesofAvalon.MODID)
+public class HeroesofAvalon {
+    // Define mod id in a common place for everything to reference
+    public static final String MODID = "heroes_of_avalon";
+    // Directly reference a slf4j logger
+    public static final Logger LOGGER = LogUtils.getLogger();
+    // Create a Deferred Register to hold Blocks which will all be registered under the "heroes_of_avalon" namespace
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
+    // Create a Deferred Register to hold Items which will all be registered under the "heroes_of_avalon" namespace
+     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "heroes_of_avalon" namespace
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    // Creates a new Block with the id "heroes_of_avalon:example_block", combining the namespace and path
+
+
+    // Creates a creative tab with the id "heroes_of_avalon:example_tab" for the example item, that is placed after the combat tab
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("aeons_past_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.heroes_of_avalon")) //The language key for the title of your CreativeModeTab
+            .withTabsBefore(CreativeModeTabs.COMBAT)
+            .icon(() -> HADES_BIDENT.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+
+                output.accept(ZEUS_LIGHTNING_BOLT.get());
+                output.accept(HADES_BIDENT.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+            }).build());
+
+    // The constructor for the mod class is the first code that is run when your mod is loaded.
+    // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
+    public HeroesofAvalon(IEventBus modEventBus, ModContainer modContainer) {
+        // Register the commonSetup method for modloading
+        modEventBus.addListener(this::commonSetup);
+
+        // Register the Deferred Register to the mod event bus so blocks get registered
+        BLOCKS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so items get registered
+        ItemRegistration.ITEMS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so tabs get registered
+        CREATIVE_MODE_TABS.register(modEventBus);
+
+        DataComponentsRegistration.REGISTRAR.register(modEventBus);
+        AttributeRegistration.ATTRIBUTES.register(modEventBus);
+        // Register ourselves for server and other game events we are interested in.
+        // Note that this is necessary if and only if we want *this* class (heroes_of_avalon) to respond directly to events.
+        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
+        NeoForge.EVENT_BUS.register(this);
+
+        // Register the item to a creative tab
+        modEventBus.addListener(this::addCreative);
+
+        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
+        modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        // Some common setup code
+        LOGGER.info("HELLO FROM COMMON SETUP");
+
+        if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
+            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
+        }
+
+        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
+
+        Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
+    }
+
+    // Add the example block item to the building blocks tab
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+
+        }
+    }
+
+    // You can use SubscribeEvent and let the Event Bus discover methods to call
+    @SubscribeEvent
+    public void onServerStarting(ServerStartingEvent event) {
+
+    }
+
+
+
+    @EventBusSubscriber(modid = MODID)
+    public static class CommonModEvents {
+        @SubscribeEvent
+        public static void onAddReloadListener(AddServerReloadListenersEvent event) {
+
+            event.addListener(Identifier.fromNamespaceAndPath(HeroesofAvalon.MODID,"item_data_loader"), new ItemDataLoader());
+
+        }
+    }
+
+
+}
