@@ -24,8 +24,7 @@ public class AeonsPastClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        AeonsPast.LOGGER.info("HELLO FROM CLIENT SETUP");
-        AeonsPast.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+
+
     }
 }
