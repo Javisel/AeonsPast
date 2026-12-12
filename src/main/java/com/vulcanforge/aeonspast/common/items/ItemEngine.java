@@ -3,6 +3,7 @@ package com.vulcanforge.aeonspast.common.items;
 
 import com.vulcanforge.aeonspast.AeonsPast;
 import com.vulcanforge.aeonspast.common.items.data.*;
+import com.vulcanforge.aeonspast.common.registration.AttributeRegistration;
 import com.vulcanforge.aeonspast.common.registration.DataComponentsRegistration;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -14,7 +15,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.AttackRange;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import org.jspecify.annotations.NonNull;
 
@@ -43,23 +46,20 @@ public class ItemEngine {
         }
 
 
-
-
         return rng;
     }
 
-    public static void initializeItem(@Nullable LivingEntity owner,ItemStack stack) {
+    public static void initializeItem(@Nullable LivingEntity owner, ItemStack stack) {
 
         if (isItemInit(stack)) {
             return;
-        }
-       else {
+        } else {
 
-           if (isRPGItem(stack)) {
+            if (isRPGItem(stack)) {
 
-               inititem(owner, stack);
+                inititem(owner, stack);
 
-           }
+            }
 
         }
 
@@ -69,14 +69,17 @@ public class ItemEngine {
     public static void inititem(@Nullable LivingEntity owner, ItemStack stack) {
 
         ItemData itemdata = ItemDataLoader.getByItemStack(stack);
-        
 
+        if (itemdata == null) {
+            AeonsPast.LOGGER.error("{} has no data!", stack.getItemName().getString());
+            return;
+        }
 
 
         stack.remove(DataComponents.ATTRIBUTE_MODIFIERS);
 
 
-        ItemRarity rarity = ItemRarity.getbyPercentChance(new Random().nextInt(1,101));
+        ItemRarity rarity = ItemRarity.getbyPercentChance(new Random().nextInt(1, 101));
 
 
         ItemAttributeModifiers.Builder attBuilder = ItemAttributeModifiers.builder();
@@ -86,44 +89,32 @@ public class ItemEngine {
             AttributeModifier.Operation operation = getOperation(attribute);
 
 
-            double raritymod = attribute.randomize() ? rollStatTier(owner,rarity) : 1.0;
-            double amount = attribute.attribute().toString().equals(Attributes.ATTACK_SPEED.getRegisteredName()) ? -4 + attribute.amount() * raritymod : attribute.amount() *raritymod;
-            AttributeModifier mod = new AttributeModifier(Identifier.fromNamespaceAndPath(AeonsPast.MODID,"base_stat"), amount,operation);
-
-
+            double raritymod = attribute.randomize() ? rollStatTier(owner, rarity) : 1.0;
+            double amount = attribute.attribute().toString().equals(Attributes.ATTACK_SPEED.getRegisteredName()) ? -4 + attribute.amount() * raritymod : attribute.amount() * raritymod;
+            AttributeModifier mod = new AttributeModifier(attribute.attribute().toString().equals(Attributes.ATTACK_SPEED.getRegisteredName()) ? Item.BASE_ATTACK_SPEED_ID : Identifier.fromNamespaceAndPath(AeonsPast.MODID, "base_stat"), amount, operation);
 
             Holder<Attribute> attributeHolder = null;
+
             if (BuiltInRegistries.ATTRIBUTE.containsKey(attribute.attribute())) {
 
                 attributeHolder = BuiltInRegistries.ATTRIBUTE.get(attribute.attribute()).get().getDelegate();
 
+            } else {
+
+
+                AeonsPast.LOGGER.error("{} attribute is not present!", attribute.attribute());
+
             }
 
-            else {
 
-                System.out.println(attribute.attribute() + " is not present!");
-            }
-
-
-
-
-
-
-
-
-
-            attBuilder.add(attributeHolder,mod,EquipmentSlotGroup.valueOf(attribute.slot().toUpperCase()));
+            attBuilder.add(attributeHolder, mod, EquipmentSlotGroup.valueOf(attribute.slot().toUpperCase()));
 
 
         }
 
 
-
-
-
-
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attBuilder.build());
-        stack.set(DataComponentsRegistration.ITEM_DATA,itemdata);
+        stack.set(DataComponentsRegistration.ITEM_DATA, itemdata);
 
 
     }
@@ -132,21 +123,20 @@ public class ItemEngine {
         AttributeModifier.Operation operation = AttributeModifier.Operation.ADD_VALUE;
         if (attribute.operation().equalsIgnoreCase("add")) {
 
-            operation= AttributeModifier.Operation.ADD_VALUE;
+            operation = AttributeModifier.Operation.ADD_VALUE;
         }
         if (attribute.operation().equalsIgnoreCase("multiple_base")) {
 
-            operation= AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
+            operation = AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
         }
         if (attribute.operation().equalsIgnoreCase("multiply_total")) {
 
-            operation= AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
+            operation = AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
         }
         return operation;
     }
 
     public static boolean isWeapon(ItemStack stack) {
-
 
 
         return stack.is(WEAPONS);
@@ -161,7 +151,7 @@ public class ItemEngine {
     public static boolean isItemInit(ItemStack stack) {
 
 
-        return  stack.has(DataComponentsRegistration.ITEM_DATA);
+        return stack.has(DataComponentsRegistration.ITEM_DATA);
     }
 
     public static boolean isRPGItem(ItemStack stack) {

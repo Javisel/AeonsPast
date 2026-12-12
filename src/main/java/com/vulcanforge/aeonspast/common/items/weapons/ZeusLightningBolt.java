@@ -1,4 +1,4 @@
-package com.vulcanforge.aeonspast.common.items;
+package com.vulcanforge.aeonspast.common.items.weapons;
 
 import com.vulcanforge.aeonspast.AeonsPast;
 import net.minecraft.core.BlockPos;
@@ -19,13 +19,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Weapon;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 
 public class ZeusLightningBolt extends Item implements ProjectileItem {
@@ -82,6 +80,18 @@ public class ZeusLightningBolt extends Item implements ProjectileItem {
             BlockPos exactPos = BlockPos.containing(targetVec);
 
             pos = exactPos;
+
+            while (level.getBlockState(pos).getBlock() == Blocks.AIR || level.getBlockState(pos).getBlock() == Blocks.CAVE_AIR ) {
+
+                pos = pos.below();
+
+                if (pos.getY() < level.getMinY()) {
+
+                    break;
+                }
+
+
+            }
 
 
         }

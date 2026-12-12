@@ -1,11 +1,9 @@
-package com.vulcanforge.aeonspast.common.items;
+package com.vulcanforge.aeonspast.common.items.weapons;
 
 import com.vulcanforge.aeonspast.AeonsPast;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -13,7 +11,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,15 +23,13 @@ import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
-import net.neoforged.fml.startup.Server;
-import net.neoforged.neoforge.event.EventHooks;
 
 import java.util.function.Predicate;
 
 public class HadesBident extends Item {
 
     public double range = 18;
-    public float damage = 5.0f;
+    public float damage = 2.5f;
     public int burntime = 60;
 
     public HadesBident() {
@@ -56,7 +51,7 @@ public class HadesBident extends Item {
 
     @Override
     public int getUseDuration(ItemStack itemStack, LivingEntity user) {
-        return 99999;
+        return 40;
     }
 
     @Override
@@ -128,5 +123,22 @@ public class HadesBident extends Item {
             }
         }
 
+    }
+
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
+
+
+        if (entity instanceof ServerPlayer serverPlayer) {
+
+            serverPlayer.getCooldowns().addCooldown(itemStack, 40);
+
+
+
+
+
+        }
+        return super.finishUsingItem(itemStack, level, entity);
     }
 }

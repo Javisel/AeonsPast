@@ -1,13 +1,16 @@
 package com.vulcanforge.aeonspast;
 
-import com.vulcanforge.aeonspast.common.items.HadesBident;
-import com.vulcanforge.aeonspast.common.items.ZeusLightningBolt;
+import com.vulcanforge.aeonspast.common.items.weapons.HadesBident;
+import com.vulcanforge.aeonspast.common.items.weapons.ZeusLightningBolt;
 import com.vulcanforge.aeonspast.common.items.data.ItemDataLoader;
 import com.vulcanforge.aeonspast.common.registration.AttributeRegistration;
 import com.vulcanforge.aeonspast.common.registration.DataComponentsRegistration;
+import com.vulcanforge.aeonspast.common.registration.ItemRegistration;
+import com.vulcanforge.aeonspast.common.registration.SpellRegistration;
 import net.minecraft.resources.Identifier;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.registries.*;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -22,9 +25,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -34,10 +35,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+
+import static com.vulcanforge.aeonspast.common.registration.ItemRegistration.HADES_BIDENT;
+import static com.vulcanforge.aeonspast.common.registration.ItemRegistration.ZEUS_LIGHTNING_BOLT;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(AeonsPast.MODID)
@@ -49,30 +49,19 @@ public class AeonsPast {
     // Create a Deferred Register to hold Blocks which will all be registered under the "aeonspast" namespace
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     // Create a Deferred Register to hold Items which will all be registered under the "aeonspast" namespace
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
-    // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "aeonspast" namespace
+     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "aeonspast" namespace
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     // Creates a new Block with the id "aeonspast:example_block", combining the namespace and path
-    public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", p -> p.mapColor(MapColor.STONE));
-    // Creates a new BlockItem with the id "aeonspast:example_block", combining the namespace and path
-    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
 
-    // Creates a new food item with the id "aeonspast:example_id", nutrition 1 and saturation 2
-    public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", p -> p.food(new FoodProperties.Builder()
-            .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
-
-    public static final DeferredItem<ZeusLightningBolt> ZEUS_LIGHTNING_BOLT = ITEMS.register("zeus_lightning_bolt",ZeusLightningBolt::new);
-
-    public static final DeferredItem<HadesBident> HADES_BIDENT = ITEMS.register("hades_bident", HadesBident::new);
 
     // Creates a creative tab with the id "aeonspast:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("aeons_past_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aeonspast")) //The language key for the title of your CreativeModeTab
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
+            .icon(() -> HADES_BIDENT.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get());
+
                 output.accept(ZEUS_LIGHTNING_BOLT.get());
                 output.accept(HADES_BIDENT.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
             }).build());
@@ -86,7 +75,7 @@ public class AeonsPast {
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
-        ITEMS.register(modEventBus);
+        ItemRegistration.ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
@@ -120,16 +109,17 @@ public class AeonsPast {
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(EXAMPLE_BLOCK_ITEM);
+
         }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        // Do something when the server starts
-        LOGGER.info("HELLO from server starting");
+
     }
+
+
 
     @EventBusSubscriber(modid = MODID)
     public static class CommonModEvents {

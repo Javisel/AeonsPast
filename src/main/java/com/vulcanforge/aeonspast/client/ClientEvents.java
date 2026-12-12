@@ -1,6 +1,7 @@
 package com.vulcanforge.aeonspast.client;
 
 import com.mojang.datafixers.util.Either;
+import com.vulcanforge.aeonspast.AeonsPast;
 import com.vulcanforge.aeonspast.common.items.ItemEngine;
 import com.vulcanforge.aeonspast.common.items.data.ItemRarity;
 import com.vulcanforge.aeonspast.common.network.StackSyncMessage;
@@ -18,8 +19,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStoppedEvent;
+import net.neoforged.neoforge.client.gui.HudLayer;
+import net.neoforged.neoforge.client.gui.HudLayerManager;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -47,7 +53,7 @@ public class ClientEvents {
     public static void tooltip(RenderTooltipEvent.GatherComponents event) {
 
 
-        System.out.println("tooltip!");
+        AeonsPast.LOGGER.debug("Hello from tooltip!");
         Player player = Minecraft.getInstance().player;
         ItemStack stack = event.getItemStack();
         Item item = stack.getItem();
@@ -96,6 +102,24 @@ public class ClientEvents {
 
     }
 
+
+    @SubscribeEvent
+
+    public static void renderBarsEvent(RenderHudLayerEvent.Pre event) {
+
+        if (event.getName().equals(VanillaHudLayers.PLAYER_HEALTH)) {
+
+            event.setCanceled(true);
+            AeonsPast.LOGGER.debug("Health Render Cancelled!");
+
+
+
+        }
+
+
+
+
+    }
 
 
 
