@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "heroes_of_avalon:item/hades_bident"
-  }
-}

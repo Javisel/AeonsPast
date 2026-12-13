@@ -121,7 +121,7 @@ public class PlayerHealthLayer implements HudLayer {
                 256, 256
         );
 
-        String healthdata = (int) (currentHealth) + "/" + (int) (maxHealth);
+        String healthdata = Math.round (currentHealth) + "/" + (int) (maxHealth);
 
 
 
