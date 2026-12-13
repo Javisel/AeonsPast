@@ -1,0 +1,57 @@
+{
+ "item_type": "sword",
+  "attribute_modifiers":
+  [
+
+    {
+      "id": "mortal_retribution:weapon_power",
+      "slot": "mainhand",
+      "amount": 8,
+      "operation": "add",
+      "randomize": true
+
+    },
+    {
+      "id": "minecraft:attack_speed",
+      "slot": "mainhand",
+      "amount": 1.6,
+      "operation": "add",
+      "randomize": true
+
+    },
+
+    {
+      "id": "mortal_retribution:critical_strike_chance",
+      "slot": "mainhand",
+      "amount": 25,
+      "operation": "add",
+      "randomize": true
+
+    },
+    {
+      "id": "mortal_retribution:critical_strike_damage",
+      "slot": "mainhand",
+      "amount": 0.15,
+      "operation": "add",
+      "randomize": true
+
+    },
+    {
+      "id": "mortal_retribution:status_chance",
+      "slot": "mainhand",
+      "amount": 20,
+      "operation": "add",
+      "randomize": true
+
+    }
+
+
+  ]
+
+
+
+
+
+
+
+}
