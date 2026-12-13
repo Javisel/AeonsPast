@@ -1,6 +1,6 @@
 package com.vulcanforge.heroesofavalon.client.hud;
 
-import com.vulcanforge.heroesofavalon.HeroesofAvalon;
+import com.vulcanforge.heroesofavalon.MortalRetribution;
 import com.vulcanforge.heroesofavalon.common.registration.AttributeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -15,7 +15,7 @@ import java.awt.*;
 
 public class PlayerHealthLayer implements HudLayer {
 
-    private static final Identifier HEALTH_BAR_TEXTURES = Identifier.fromNamespaceAndPath(HeroesofAvalon.MODID, "textures/gui/healthbar.png");
+    private static final Identifier HEALTH_BAR_TEXTURES = Identifier.fromNamespaceAndPath(MortalRetribution.MODID, "textures/gui/healthbar.png");
 
     private final int BAR_WIDTH = 81;
     private final int BAR_HEIGHT = 8;

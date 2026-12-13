@@ -1,7 +1,7 @@
 package com.vulcanforge.heroesofavalon.client;
 
 import com.mojang.datafixers.util.Either;
-import com.vulcanforge.heroesofavalon.HeroesofAvalon;
+import com.vulcanforge.heroesofavalon.MortalRetribution;
 import com.vulcanforge.heroesofavalon.client.hud.PlayerHealthLayer;
 import com.vulcanforge.heroesofavalon.common.items.ItemEngine;
 import com.vulcanforge.heroesofavalon.common.network.StackSyncMessage;
@@ -45,7 +45,7 @@ public class ClientEvents {
     public static void tooltip(RenderTooltipEvent.GatherComponents event) {
 
 
-        HeroesofAvalon.LOGGER.debug("Hello from tooltip!");
+        MortalRetribution.LOGGER.debug("Hello from tooltip!");
         Player player = Minecraft.getInstance().player;
         ItemStack stack = event.getItemStack();
         Item item = stack.getItem();

@@ -1,6 +1,6 @@
 package com.vulcanforge.heroesofavalon.common.items.weapons;
 
-import com.vulcanforge.heroesofavalon.HeroesofAvalon;
+import com.vulcanforge.heroesofavalon.MortalRetribution;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
@@ -33,7 +33,7 @@ public class ZeusLightningBolt extends Item implements ProjectileItem {
         return ItemAttributeModifiers.builder().add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, (double)8.0F, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND).add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, (double)-2.9F, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND).build();
     }
     public ZeusLightningBolt() {
-        super(new Item.Properties().attributes(createAttributes()).component(DataComponents.WEAPON, new Weapon(0)).rarity(Rarity.EPIC).setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(HeroesofAvalon.MODID,"zeus_lightning_bolt"))));
+        super(new Item.Properties().attributes(createAttributes()).component(DataComponents.WEAPON, new Weapon(0)).rarity(Rarity.EPIC).setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MortalRetribution.MODID,"zeus_lightning_bolt"))));
     }
 
 

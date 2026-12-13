@@ -5,7 +5,7 @@ import com.vulcanforge.heroesofavalon.common.items.weapons.ZeusLightningBolt;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import static com.vulcanforge.heroesofavalon.HeroesofAvalon.MODID;
+import static com.vulcanforge.heroesofavalon.MortalRetribution.MODID;
 
 public class ItemRegistration {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);

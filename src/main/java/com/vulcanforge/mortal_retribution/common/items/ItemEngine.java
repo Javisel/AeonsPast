@@ -1,7 +1,7 @@
 package com.vulcanforge.heroesofavalon.common.items;
 
 
-import com.vulcanforge.heroesofavalon.HeroesofAvalon;
+import com.vulcanforge.heroesofavalon.MortalRetribution;
 import com.vulcanforge.heroesofavalon.common.items.data.*;
 import com.vulcanforge.heroesofavalon.common.registration.DataComponentsRegistration;
 import net.minecraft.core.Holder;
@@ -69,7 +69,7 @@ public class ItemEngine {
         ItemData itemdata = ItemDataLoader.getByItemStack(stack);
 
         if (itemdata == null) {
-            HeroesofAvalon.LOGGER.error("{} has no data!", stack.getItemName().getString());
+            MortalRetribution.LOGGER.error("{} has no data!", stack.getItemName().getString());
             return;
         }
 
@@ -89,7 +89,7 @@ public class ItemEngine {
 
             double raritymod = attribute.randomize() ? rollStatTier(owner, rarity) : 1.0;
             double amount = attribute.attribute().toString().equals(Attributes.ATTACK_SPEED.getRegisteredName()) ? -4 + attribute.amount() * raritymod : attribute.amount() * raritymod;
-            AttributeModifier mod = new AttributeModifier(attribute.attribute().toString().equals(Attributes.ATTACK_SPEED.getRegisteredName()) ? Item.BASE_ATTACK_SPEED_ID : Identifier.fromNamespaceAndPath(HeroesofAvalon.MODID, "base_stat"), amount, operation);
+            AttributeModifier mod = new AttributeModifier(attribute.attribute().toString().equals(Attributes.ATTACK_SPEED.getRegisteredName()) ? Item.BASE_ATTACK_SPEED_ID : Identifier.fromNamespaceAndPath(MortalRetribution.MODID, "base_stat"), amount, operation);
 
             Holder<Attribute> attributeHolder = null;
 
@@ -100,7 +100,7 @@ public class ItemEngine {
             } else {
 
 
-                HeroesofAvalon.LOGGER.error("{} attribute is not present!", attribute.attribute());
+                MortalRetribution.LOGGER.error("{} attribute is not present!", attribute.attribute());
 
             }
 

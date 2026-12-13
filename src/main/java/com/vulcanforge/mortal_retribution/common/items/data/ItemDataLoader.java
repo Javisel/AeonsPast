@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.gson.*;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
-import com.vulcanforge.heroesofavalon.HeroesofAvalon;
+import com.vulcanforge.heroesofavalon.MortalRetribution;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
@@ -34,7 +34,7 @@ public class ItemDataLoader extends SimplePreparableReloadListener<Map<Identifie
     protected Map<Identifier, ItemData> prepare(ResourceManager resourceManager, ProfilerFiller profilerFiller) {
         ImmutableMap.Builder<Identifier, ItemData> builder = ImmutableMap.builder();
 
-        Identifier identifier = Identifier.tryBuild(HeroesofAvalon.MODID, "tags/item/items.json");
+        Identifier identifier = Identifier.tryBuild(MortalRetribution.MODID, "tags/item/items.json");
 
         HashSet<Identifier> finalLocations = new HashSet<>();
 
@@ -79,7 +79,7 @@ public class ItemDataLoader extends SimplePreparableReloadListener<Map<Identifie
                             try (BufferedReader reader = new BufferedReader(new InputStreamReader(is.open()))) {
                                 return GsonHelper.fromJson(GSON_INSTANCE, reader, JsonElement.class);
                             } catch (IOException e) {
-                                HeroesofAvalon.LOGGER.error("Couldn't read Item stats {}", location, e);
+                                MortalRetribution.LOGGER.error("Couldn't read Item stats {}", location, e);
                                 return null;
                             }
                         }).orElse(null);
@@ -88,12 +88,12 @@ public class ItemDataLoader extends SimplePreparableReloadListener<Map<Identifie
                             builder.put(location, stats);
                         }
                     } catch (Exception exception) {
-                        HeroesofAvalon.LOGGER.error("Couldn't parse Item stats {}", location, exception);
+                        MortalRetribution.LOGGER.error("Couldn't parse Item stats {}", location, exception);
                     }
                 });
             }
         } catch (IOException e) {
-            HeroesofAvalon.LOGGER.error("Couldn't read Item types {}", identifier, e);
+            MortalRetribution.LOGGER.error("Couldn't read Item types {}", identifier, e);
         }
 
         return builder.build();
@@ -126,7 +126,7 @@ public class ItemDataLoader extends SimplePreparableReloadListener<Map<Identifie
 
         // If parsing was successful, return the parsed data
         return result.resultOrPartial(error ->
-                HeroesofAvalon.LOGGER.error("Failed to parse item data for {}: {}", location, error)
+                MortalRetribution.LOGGER.error("Failed to parse item data for {}: {}", location, error)
         ).orElse(null);
     }
 

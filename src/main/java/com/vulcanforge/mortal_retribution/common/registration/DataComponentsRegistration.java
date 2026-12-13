@@ -1,6 +1,6 @@
 package com.vulcanforge.heroesofavalon.common.registration;
 
-import com.vulcanforge.heroesofavalon.HeroesofAvalon;
+import com.vulcanforge.heroesofavalon.MortalRetribution;
 import com.vulcanforge.heroesofavalon.common.items.data.ItemData;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 import static com.vulcanforge.heroesofavalon.common.items.data.ItemData.CODEC;
 
 public class DataComponentsRegistration {
-    public static final DeferredRegister.DataComponents REGISTRAR = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, HeroesofAvalon.MODID);
+    public static final DeferredRegister.DataComponents REGISTRAR = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MortalRetribution.MODID);
 
 
     public static final Supplier<DataComponentType<ItemData>> ITEM_DATA = REGISTRAR.registerComponentType(

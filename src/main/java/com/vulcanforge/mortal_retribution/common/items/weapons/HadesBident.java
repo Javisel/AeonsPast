@@ -1,6 +1,6 @@
 package com.vulcanforge.heroesofavalon.common.items.weapons;
 
-import com.vulcanforge.heroesofavalon.HeroesofAvalon;
+import com.vulcanforge.heroesofavalon.MortalRetribution;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -33,7 +33,7 @@ public class HadesBident extends Item {
     public int burntime = 60;
 
     public HadesBident() {
-        super(new Item.Properties().stacksTo(1).component(DataComponents.WEAPON, new Weapon(0)).rarity(Rarity.EPIC).setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(HeroesofAvalon.MODID,"hades_bident"))));
+        super(new Item.Properties().stacksTo(1).component(DataComponents.WEAPON, new Weapon(0)).rarity(Rarity.EPIC).setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MortalRetribution.MODID,"hades_bident"))));
 
     }
 
