@@ -1,6 +1,6 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "aeonspast:item/hades_bident"
-  }
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "mortal_retribution:item/hades_bident"
+  }
 }

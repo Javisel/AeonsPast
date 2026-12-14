@@ -1,10 +1,1 @@
-package com.vulcanforge.mortal_retribution.common.utilities;
-
-public class StringKeys {
-
-    public static final String COOLDOWN = "cooldown";
-    public static final String COST = "cost";
-    public static final String SPELL_ID = "spell_id";
-
-
-}
+package com.vulcanforge.mortal_retribution.common.utilities;public class StringKeys {    public static final String COOLDOWN = "cooldown";    public static final String COST = "cost";    public static final String SPELL_ID = "spell_id";    public static final String SOURCE_UUID = "source_uuid";    public static final String EFFECTS = "effects";    public static final String EFFECT_ID = "effect_id";    public static final String DURATION = "duration";    public static final String TICK_RATE = "tick_rate";}

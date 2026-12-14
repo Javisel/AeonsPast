@@ -28,6 +28,35 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven { url "https://api.modrinth.com/maven" }
+    maven {
+        url = uri("https://maven.puffish.net")
+    }
+    maven { url "https://maven.shedaniel.me/" }
+
+    maven {
+        name = "CurseMaven"
+        url = "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+    maven {
+        name = "RedlanceMinecraft"
+        url = "https://repo.redlance.org/public"
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        // forRepositories(fg.repository) // Uncomment when using ForgeGradle
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 base {
@@ -92,6 +121,7 @@ neoForge {
             // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             logLevel = org.slf4j.event.Level.DEBUG
         }
+
     }
 
     mods {
@@ -124,16 +154,30 @@ dependencies {
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"
     // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
-
+    implementation "maven.modrinth:neo-origins:v2.2.44+26.1"
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
+    implementation "curse.maven:puffish-skills-835091:8408208"
 
     // Example project dependency using a sister or child project:
     // implementation project(":myproject")
 
+    implementation("com.zigythebird.playeranim:PlayerAnimationLib:1.3.0+mc.26.x") {
+        capabilities {
+            requireCapability("com.zigythebird.playeranim:PlayerAnimationLib-26.1-neoforge")
+        }
+        exclude group: "net.neoforged"
+    }
+
+    implementation "maven.modrinth:combat-roll:3.0.1+26.1.2-neoforge"
+    implementation("me.shedaniel.cloth:cloth-config-neoforge:26.1.170")
+
+
+
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+
 
 }
 
