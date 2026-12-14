@@ -1,6 +1,6 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "aeonspast:item/hades_bident"
-  }
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mortal_retribution:item/hades_bident"
+  }
 }
