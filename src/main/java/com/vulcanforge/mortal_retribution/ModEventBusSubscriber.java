@@ -1,36 +1,1 @@
-package com.vulcanforge.mortal_retribution;
-
-import com.vulcanforge.mortal_retribution.common.network.StackSyncHandler;
-import com.vulcanforge.mortal_retribution.common.network.StackSyncMessage;
-import com.vulcanforge.mortal_retribution.common.registration.SpellRegistration;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
-
-@EventBusSubscriber()
-public class ModEventBusSubscriber {
-
-
-    @SubscribeEvent
-    public static void register(final RegisterPayloadHandlersEvent event) {
-        final PayloadRegistrar registrar = event.registrar("1");
-        registrar.playToServer(
-                StackSyncMessage.TYPE,
-                StackSyncMessage.STREAM_CODEC,
-                StackSyncHandler::handleDataOnMain
-
-        );
-    }
-
-    @SubscribeEvent
-public static void registerRegistries(NewRegistryEvent event) {
-
-
-    event.register(SpellRegistration.SPELL_REGISTRY);
-
-
-}
-
-}
+package com.vulcanforge.mortal_retribution;import com.vulcanforge.mortal_retribution.common.combatengine.damage.ComplexDamageSource;import com.vulcanforge.mortal_retribution.common.entities.EntityEngine;import com.vulcanforge.mortal_retribution.common.network.StackSyncHandler;import com.vulcanforge.mortal_retribution.common.network.StackSyncMessage;import com.vulcanforge.mortal_retribution.common.registration.AttachmentRegistration;import com.vulcanforge.mortal_retribution.common.registration.SpellRegistration;import net.minecraft.world.entity.LivingEntity;import net.neoforged.bus.api.SubscribeEvent;import net.neoforged.fml.common.EventBusSubscriber;import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;import net.neoforged.neoforge.network.registration.PayloadRegistrar;import net.neoforged.neoforge.registries.NewRegistryEvent;@EventBusSubscriber()public class ModEventBusSubscriber {    @SubscribeEvent    public static void register(final RegisterPayloadHandlersEvent event) {        final PayloadRegistrar registrar = event.registrar("1");        registrar.playToServer(                StackSyncMessage.TYPE,                StackSyncMessage.STREAM_CODEC,                StackSyncHandler::handleDataOnMain        );    }    @SubscribeEventpublic static void registerRegistries(NewRegistryEvent event) {    event.register(SpellRegistration.SPELL_REGISTRY);}@SubscribeEventpublic static void EntityDataAdjust(EntityJoinLevelEvent event) {        if (AttachmentRegistration.ENTITY_DATA.isBound()) {            if (event.getEntity() instanceof  LivingEntity livingEntity) {                EntityEngine.initEntity(livingEntity);            }        }}@SubscribeEvent    public static void newDamageTypes(LivingIncomingDamageEvent event) {        if (!(event.getSource() instanceof ComplexDamageSource)) {            //  MortalRetribution.LOGGER.debug("{} is not a complex damage source!", event.getSource().toString());         //   event.setCanceled(true);            ComplexDamageSource damageSource;            if (event.getSource().getDirectEntity() == event.getSource().getEntity()) {            }        }}}

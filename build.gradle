@@ -172,6 +172,7 @@ dependencies {
     implementation "maven.modrinth:combat-roll:3.0.1+26.1.2-neoforge"
     implementation("me.shedaniel.cloth:cloth-config-neoforge:26.1.170")
 
+    implementation "maven.modrinth:better-combat:3.2.2+26.1.2-neoforge"
 
 
     // For more info:
