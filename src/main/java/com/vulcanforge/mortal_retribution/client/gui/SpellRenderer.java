@@ -1,8 +1,12 @@
 package com.vulcanforge.mortal_retribution.client.gui;
 
+import com.vulcanforge.mortal_retribution.client.gui.hud.AbilityRenderLayer;
 import com.vulcanforge.mortal_retribution.common.registration.SpellRegistration;
 import com.vulcanforge.mortal_retribution.common.spells.Spell;
+import com.vulcanforge.mortal_retribution.common.spells.SpellEngine;
+import com.vulcanforge.mortal_retribution.common.spells.SpellStack;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -45,5 +49,44 @@ public class SpellRenderer {
         guiGraphics.pose().popMatrix();
 
     }
+
+    public static void renderCooldownOverlay(Spell spell, GuiGraphicsExtractor guiGraphicsExtractor,int x, int y, DeltaTracker deltaTracker) {
+
+        y=y+16;
+
+        Minecraft minecraft = Minecraft.getInstance();
+
+        SpellStack stack = SpellEngine.getOrCreateStack(minecraft.player,spell);
+
+        float cooldown = stack.getRechargeTime() / spell.getDefaultChargetime();
+
+        if (cooldown != 0) {
+        guiGraphicsExtractor.blit(
+
+                RenderPipelines.GUI_TEXTURED,
+
+                AbilityRenderLayer.ABILITY_BAR_TEXTURES,
+
+                (int) x, (int) y,
+
+                76F, 9f,
+
+                16, (int) (16 * cooldown),
+
+                256, 256
+
+        );
+
+}
+
+
+
+
+
+    }
+
+
+
+
 
 }

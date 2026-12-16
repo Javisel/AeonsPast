@@ -2,20 +2,11 @@ package com.vulcanforge.mortal_retribution.common.skilltrees;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.JsonOps;
-import com.vulcanforge.mortal_retribution.MortalRetribution;
 import com.vulcanforge.mortal_retribution.common.entities.player.PlayerData;
-import com.vulcanforge.mortal_retribution.common.items.data.ItemData;
-import com.vulcanforge.mortal_retribution.common.registration.AttachmentRegistration;
-import com.vulcanforge.mortal_retribution.common.registration.SpellRegistration;
-import com.vulcanforge.mortal_retribution.common.spells.Spell;
-import com.vulcanforge.mortal_retribution.common.spells.SpellUtilities;
-import net.minecraft.core.Holder;
+import com.vulcanforge.mortal_retribution.common.spells.SpellEngine;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.puffish.skillsmod.api.SkillsAPI;
-import net.puffish.skillsmod.api.json.BuiltinJson;
 import net.puffish.skillsmod.api.json.JsonElement;
 import net.puffish.skillsmod.api.reward.Reward;
 import net.puffish.skillsmod.api.reward.RewardConfigContext;
@@ -127,7 +118,7 @@ return Result.success(new SpellReward(spells));
               for (Identifier spell : spells) {
 
 
-                  SpellUtilities.addSpellToSpellbook(spell, player);
+                  SpellEngine.addSpellToSpellbook(spell, player);
 
               }
 
