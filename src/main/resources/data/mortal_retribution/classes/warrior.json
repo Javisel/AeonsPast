@@ -1,0 +1,46 @@
+{
+  "attack_damage_type": "bludgeoning",
+
+  "attribute_modifiers": [
+
+    {
+
+      "id": "minecraft:max_health",
+      "value": 100,
+      "function": "base",
+      "level_scaling": 10
+
+    },
+    {
+
+      "id": "minecraft:armor",
+      "value": 25,
+      "function": "base",
+      "level_scaling": 1
+
+    },
+    {
+
+      "id": "mortal_retribution:health_regeneration",
+      "value": 0.3,
+      "function": "base",
+      "level_scaling": 0.03
+
+    },
+    {
+
+      "id": "minecraft:attack_speed",
+      "value": 1,
+      "function": "base",
+      "level_scaling": 0
+
+    }
+
+
+  ]
+
+
+
+
+
+}

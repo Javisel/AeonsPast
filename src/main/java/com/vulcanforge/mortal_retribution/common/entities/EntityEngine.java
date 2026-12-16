@@ -25,10 +25,12 @@ public class EntityEngine {
          //   MortalRetribution.LOGGER.error("{} has no entity data profile!", entity.getType().toString());
             return;
         } else {
+
+
             //TODO proper leveling
             int level = 1;
 
-            for (EntityStatData statData : data.statData()) {
+            for (MobStatData statData : data.statData()) {
 
 
                 String function = statData.function();

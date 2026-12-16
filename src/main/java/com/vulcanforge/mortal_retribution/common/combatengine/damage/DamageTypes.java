@@ -3,7 +3,6 @@ package com.vulcanforge.mortal_retribution.common.combatengine.damage;
 import com.vulcanforge.mortal_retribution.MortalRetribution;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public enum DamageTypes {
@@ -18,7 +17,7 @@ public enum DamageTypes {
     IMPACT("mortal_retribution:impact", 3, null, 0xFFA500),
     PUNCTURE("mortal_retribution:puncture", 4,null, 0xFFA500),
     SLASH("mortal_retribution:slash", 5,null, 0x0FFA500),
-    FIRE("mortal_retribution:fire", 6,null , 0xF73718),
+    HEAT("mortal_retribution:heat", 6,null , 0xF73718),
     BURN("mortal_retribution:burn", 6, null, 0xF73718),
     COLD("mortal_retribution:cold", 7, null, 0xd6ecef),
     ELECTRIC("mortal_retribution:electric", 8, null, 0xffff33),
@@ -26,11 +25,17 @@ public enum DamageTypes {
     POISON("mortal_retribution:poison", 10, null, 0x80b692),
     WITHER("mortal_retribution:wither", 11, null, 0x301934),
     ENVIRONMENTAL("mortal_retribution:environmental", 12, null, 0xFFFFFF),
-    BLEED("mortal_retribution:bleed", 13, null, 0x660000),
-    FALL("mortal_retribution:fall", 14, null, 0x660000),
-    BLAST("mortal_retribution:blast", 15, null, 0x660000),
-    TRUE("mortal_retribution:true", 16, null, 0xFFFFFF);
-    
+    SUFFOCATE("mortal_retribution:suffocate", 13, null, 0xFFFFFF),
+    DROWN("mortal_retribution:drown", 14, null, 0xFFFFFF),
+    DRY_OUT("mortal_retribution:dry_out", 15, null, 0xFFFFFF),
+
+    BLEED("mortal_retribution:bleed", 16, null, 0x660000),
+    FALL("mortal_retribution:fall", 17, null, 0x660000),
+    BLAST("mortal_retribution:blast", 18, null, 0x660000),
+    TRUE("mortal_retribution:true", 19, null, 0xFFFFFF),
+    STARVE("mortal_retribution:starve", 20, null, 0xFFFFFF);
+
+
     private final String unlocalizedName;
     private final int id;
     private final  DeferredHolder<MobEffect, MobEffect> statusEffect;
@@ -82,25 +87,6 @@ public enum DamageTypes {
         return statusEffect.get();
     }
 
-    public DamageTypes typeFromOld(DamageType type) {
-
-        switch (type) {
-
-
-
-            case null, default -> {
-                MortalRetribution.LOGGER.warn("Damage type not found for {}", type.toString());
-                return null;
-            }
-
-
-        }
-
-
-
-
-
-    }
 
 
 

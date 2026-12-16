@@ -57,6 +57,17 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+    maven {
+        url "https://maven.latvian.dev/releases"
+        content {
+            includeGroup "dev.latvian.mods"
+            includeGroup "dev.latvian.apps"
+        }
+    }
+    maven {
+        name = "JitPack"
+        url = "https://jitpack.io"
+    }
 }
 
 base {
@@ -157,7 +168,7 @@ dependencies {
     implementation "maven.modrinth:neo-origins:v2.2.44+26.1"
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
-    implementation "curse.maven:puffish-skills-835091:8408208"
+    implementation "curse.maven:puffish-skills-835091:9101394"
 
     // Example project dependency using a sister or child project:
     // implementation project(":myproject")
@@ -179,6 +190,9 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
+    api("dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.9")
+    interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.9")
+    implementation "curse.maven:pufferfishskillsjs-1569679:9453855"
 
 }
 
