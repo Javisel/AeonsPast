@@ -89,11 +89,10 @@ public class AbilityRenderLayer implements GuiLayer {
 
             if (id != null) {
                 Spell spell = SpellRegistration.SPELL_REGISTRY.get(id).get().value();
-                if (spell != null) {
-                    SpellRenderer.render(spell, guiGraphics, x + 4, y + 3, deltaTracker);
-                    SpellRenderer.renderCooldownOverlay(spell, guiGraphics, x + 2, y + 2, deltaTracker);
-
-                }
+                SpellRenderer.render(spell, guiGraphics, x + 4, y + 3, deltaTracker);
+                SpellRenderer.renderCooldownOverlay(spell, guiGraphics, x + 4, y + 3, deltaTracker);
+                SpellRenderer.renderCooldownText(spell,guiGraphics,x+12,y+8);
+                SpellRenderer.renderCostText(spell,guiGraphics,x+18,y+3);
             }
         }
 
