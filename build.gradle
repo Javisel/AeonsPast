@@ -68,6 +68,17 @@ repositories {
         name = "JitPack"
         url = "https://jitpack.io"
     }
+    repositories {
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'GeckoLib'
+                    url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+                }
+            }
+            filter { includeGroupAndSubgroups('com.geckolib') }
+        }
+    }
 }
 
 base {
@@ -193,6 +204,8 @@ dependencies {
     api("dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.9")
     interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.9")
     implementation "curse.maven:pufferfishskillsjs-1569679:9453855"
+    implementation "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolibVersion}"
+
 
 }
 

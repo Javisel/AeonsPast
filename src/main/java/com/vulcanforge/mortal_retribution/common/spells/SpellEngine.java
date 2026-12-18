@@ -1,21 +1,35 @@
 package com.vulcanforge.mortal_retribution.common.spells;
 
 import com.vulcanforge.mortal_retribution.common.entities.player.PlayerData;
+import com.vulcanforge.mortal_retribution.common.network.messages.spelladdmessage.SpellAddMessage;
+import com.vulcanforge.mortal_retribution.common.network.messages.spellremovemessage.SpellRemoveMessage;
 import com.vulcanforge.mortal_retribution.common.registration.AttachmentRegistration;
 import com.vulcanforge.mortal_retribution.common.registration.SpellRegistration;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.nio.file.FileSystemNotFoundException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.vulcanforge.mortal_retribution.common.registration.AttachmentRegistration.PLAYER_DATA;
 
 public class SpellEngine {
+
+
+    public static SpellStack getStackFromSlot(Player player, int slot) {
+
+
+        PlayerData playerData = player.getData(PLAYER_DATA);
+
+
+
+                    return getOrCreateStack(player,getSpellFromIdentifier(playerData.loadedSpells().get(slot)));
+
+    }
+
+
 
 
 
@@ -31,14 +45,14 @@ public class SpellEngine {
 
 
         newList.add(spell);
-        PlayerData updated = new PlayerData(old.resourceamount(),old.ultimateSpell(), old.weaponSpell(),old.loadedSpells(),newList,old.spellStackMap());
+        PlayerData updated = new PlayerData(old.resourceamount(),old.loadedSpells(),newList,old.spellStackMap());
 
 
 
         player.setData(PLAYER_DATA,updated);
 
 
-        addSpelltoLoadout(player,spell);
+        addSpelltoLoadout(player,spell,1);
 
     }
 
@@ -68,7 +82,7 @@ public class SpellEngine {
 
 
 
-        for (Identifier id : player.getData(PLAYER_DATA).loadedSpells()) {
+        for (Identifier id : player.getData(PLAYER_DATA).loadedSpells().values()) {
             if (id.equals(spell)) {
 
                 return true;
@@ -84,23 +98,33 @@ public class SpellEngine {
 
     }
 
-    public static void addSpelltoLoadout(ServerPlayer player, Identifier spell) {
+    public static void addSpelltoLoadout(ServerPlayer player, Identifier spell, int slot) {
 
         PlayerData old = player.getData(PLAYER_DATA);
-        List<Identifier> newList = new ArrayList<>(old.loadedSpells());
+
+
 
          if (isSpellInLoadout(player,spell)) {
-             return;
+              return;
          }
 
 
+        EnumMap<SpellSlot,Identifier> spellmap= new EnumMap<>(old.loadedSpells());
 
-        newList.add(spell);
-        PlayerData updated = new PlayerData(old.resourceamount(),old.ultimateSpell(), old.weaponSpell(),newList,old.spellbook(),old.spellStackMap());
+        spellmap.put(SpellSlot.BY_ID.apply(slot),spell);
 
+
+        PlayerData updated = new PlayerData(old.resourceamount(),spellmap,old.spellbook(),old.spellStackMap());
 
 
         player.setData(PLAYER_DATA,updated);
+
+
+
+             addPlayerSpellMessage(player,slot,getSpellFromIdentifier(spell));
+
+
+
 
 
 
@@ -109,9 +133,42 @@ public class SpellEngine {
     public static Spell getSpellFromIdentifier(Identifier id) {
 
 
-        return SpellRegistration.SPELL_REGISTRY.get(id).orElseThrow(() -> new FileSystemNotFoundException("Spell " + id +" not found!")).value();
+        return SpellRegistration.SPELL_REGISTRY.get(id)
+                .map(Holder.Reference::value)
+                .orElseGet(() -> {
+
+                    return null;
+                });
+
     }
 
+
+    public static void removeSpellFromLoadout(ServerPlayer player, Identifier spell, int slot) {
+
+        PlayerData old = player.getData(PLAYER_DATA);
+
+
+
+        EnumMap<SpellSlot,Identifier> spellmap= new EnumMap<>(old.loadedSpells());
+
+        spellmap.remove(SpellSlot.BY_ID.apply(slot));
+
+
+        PlayerData updated = new PlayerData(old.resourceamount(),spellmap,old.spellbook(),old.spellStackMap());
+
+
+        player.setData(PLAYER_DATA,updated);
+
+
+
+        removePlayerSpellMessage(player,spell);
+
+
+
+
+
+
+    }
 
     public static SpellStack getOrCreateStack(Map<Identifier,SpellStack> spellStackMap, Spell spell) {
 
@@ -151,7 +208,7 @@ public class SpellEngine {
         spells.put(id,stack);
 
 
-        PlayerData newdata = new PlayerData(old.resourceamount(),old.ultimateSpell(),old.weaponSpell(),old.loadedSpells(),old.spellbook(),spells);
+        PlayerData newdata = new PlayerData(old.resourceamount(),old.loadedSpells(),old.spellbook(),spells);
 
 
         player.setData(PLAYER_DATA,newdata);
@@ -183,4 +240,74 @@ public static Identifier getIDFromSpell(Spell spell) {
         return SpellRegistration.SPELL_REGISTRY.getKey(spell);
 
 }
+
+public static void addPlayerSpellMessage(ServerPlayer player, int slot, Spell spell) {
+
+    PacketDistributor.sendToPlayer(player,new SpellAddMessage(slot,getOrCreateStack(player,spell)));
+
+
+
+
+}
+
+public static void removePlayerSpellMessage(ServerPlayer player, Identifier spell) {
+
+
+        PacketDistributor.sendToPlayer(player, new SpellRemoveMessage(spell));
+
+
+
+}
+
+public static int getSlotFromSpell(ServerPlayer player, Identifier spell) {
+
+
+        PlayerData playerdata = player.getData(PLAYER_DATA);
+
+
+        for (int i = 0; i < playerdata.loadedSpells().values().size(); i++) {
+
+
+            if (playerdata.loadedSpells().values().stream().toList().get(i).toString().equalsIgnoreCase(spell.toString())) {
+
+                return i;
+            }
+
+
+        }
+
+
+
+
+return -1;
+}
+
+
+
+
+
+
+    public static void removeSpellFromSpellbook(Identifier spell, ServerPlayer player) {
+
+
+        PlayerData old = player.getData(PLAYER_DATA);
+        List<Identifier> newList = new ArrayList<>(old.spellbook());
+
+
+
+
+
+        newList.remove(spell);
+        PlayerData updated = new PlayerData(old.resourceamount(),old.loadedSpells(),newList,old.spellStackMap());
+
+
+
+        player.setData(PLAYER_DATA,updated);
+
+
+        removeSpellFromLoadout(player,spell,1);
+
+        removePlayerSpellMessage(player,spell);
+
+    }
 }

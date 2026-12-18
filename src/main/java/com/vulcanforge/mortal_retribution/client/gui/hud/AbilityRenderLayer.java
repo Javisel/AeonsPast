@@ -12,6 +12,7 @@ import com.vulcanforge.mortal_retribution.common.registration.AttributeRegistrat
 import com.vulcanforge.mortal_retribution.common.registration.ClassRegistration;
 import com.vulcanforge.mortal_retribution.common.registration.SpellRegistration;
 import com.vulcanforge.mortal_retribution.common.spells.Spell;
+import com.vulcanforge.mortal_retribution.common.spells.SpellSlot;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -56,7 +57,8 @@ public class AbilityRenderLayer implements GuiLayer {
 
 
 
-        for (int i = 0; i<data.loadedSpells().size();i++) {
+
+        for (int i = 1; i<4;i++) {
             int x = i*22;
 
 
@@ -80,11 +82,19 @@ public class AbilityRenderLayer implements GuiLayer {
 
 
 
-            Identifier id = data.loadedSpells().get(i);
-            Spell spell = SpellRegistration.SPELL_REGISTRY.get(id).get().value();
-            SpellRenderer.render(spell,guiGraphics,x+4,y+3,deltaTracker);
-            SpellRenderer.renderCooldownOverlay(spell,guiGraphics,x+2,y+2,deltaTracker);
+            Identifier id = data.loadedSpells().get(SpellSlot.BY_ID.apply(i));
 
+
+
+
+            if (id != null) {
+                Spell spell = SpellRegistration.SPELL_REGISTRY.get(id).get().value();
+                if (spell != null) {
+                    SpellRenderer.render(spell, guiGraphics, x + 4, y + 3, deltaTracker);
+                    SpellRenderer.renderCooldownOverlay(spell, guiGraphics, x + 2, y + 2, deltaTracker);
+
+                }
+            }
         }
 
 

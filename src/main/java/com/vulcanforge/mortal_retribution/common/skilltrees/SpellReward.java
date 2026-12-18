@@ -102,28 +102,37 @@ return Result.success(new SpellReward(spells));
     public void update(RewardUpdateContext rewardUpdateContext) {
 
 
+        int count = rewardUpdateContext.getCount();
         ServerPlayer player = rewardUpdateContext.getPlayer();
 
       PlayerData data = player.getData(PLAYER_DATA);
 
-      if (data==null || player == null || spells.isEmpty()) {return;}
-
-      if (spells != null)
-
-          if (data.spellbook() == null) {
-              System.out.println("Spellbook is null!");
-          } else {
+      if (spells.isEmpty()) {return;}
 
 
-              for (Identifier spell : spells) {
+
+      if (count > 0) {
+
+          System.out.println("Count: " + count);
+
+          for (Identifier spell : spells) {
 
 
-                  SpellEngine.addSpellToSpellbook(spell, player);
-
-              }
+              SpellEngine.addSpellToSpellbook(spell, player);
 
           }
 
+
+      } else {
+
+
+          for (Identifier spell : spells) {
+
+
+              SpellEngine.removeSpellFromSpellbook(spell, player);
+          }
+
+      }
     }
 
     @Override
