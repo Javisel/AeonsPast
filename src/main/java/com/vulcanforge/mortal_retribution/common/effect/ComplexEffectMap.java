@@ -18,13 +18,11 @@ import java.util.Map;
 import static com.vulcanforge.mortal_retribution.common.utilities.StringKeys.EFFECT_ID;
 
 public class ComplexEffectMap implements ValueIOSerializable {
-    // The HashMap you need to store
-    public final Map<MobEffect, List<ComplexEffectInstance>> effects = new HashMap<>();
+     public final Map<MobEffect, List<ComplexEffectInstance>> effects = new HashMap<>();
 
     @Override
     public void serialize(ValueOutput output) {
-        // Create a list to store each key-value pair
-        ValueOutput.ValueOutputList list = output.childrenList(StringKeys.EFFECTS);
+         ValueOutput.ValueOutputList list = output.childrenList(StringKeys.EFFECTS);
 
         for (Map.Entry<MobEffect, List<ComplexEffectInstance>> entry : effects.entrySet()) {
             ValueOutput child = list.addChild();

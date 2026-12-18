@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.vulcanforge.mortal_retribution.common.mixins",
+  "mixins": [
+    "CombatRulesMixin"
+  ],
+  "client": [],
+  "server": [],
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
